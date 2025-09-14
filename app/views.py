@@ -2,9 +2,14 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate
 from django.contrib import messages
+from .forms import AppointmentForm
+from django.contrib import messages
 
 def home_view(request):
     return render(request, 'home.html')
+
+def admin_view(request):
+    return render(request, 'admin.html')
 
 def register_view(request):
     if request.method == "POST":
@@ -50,3 +55,18 @@ def login_view(request):
             return redirect("home")  # ✅ nom bo‘yicha redirect qilish
         messages.error(request, "Telefon yoki parol noto'g'ri.")
     return render(request, "login.html")
+
+
+def appointment_view(request):
+    if request.method == "POST":
+        form = AppointmentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "✅ Yozilish muvaffaqiyatli saqlandi!")
+            return redirect("home")  # Asosiy sahifaga qaytish
+        else:
+            messages.error(request, "❌ Ma'lumotni to‘g‘ri kiriting.")
+    else:
+        form = AppointmentForm()
+
+    return render(request, "booking.html", {"form": form})

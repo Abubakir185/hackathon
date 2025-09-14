@@ -100,3 +100,15 @@ class ShifokorStatistika(models.Model):
 
     def __str__(self):
         return f"{self.shifokor} - {self.sana}: {self.qabul_qilingan_bemorlar_soni} bemor"
+
+class Appointment(models.Model):
+    name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=20)
+    doctor = models.CharField(max_length=100)
+    date = models.DateField()
+    time = models.TimeField()
+    type = models.CharField(max_length=20, choices=[('offline', "Shaxsiy ko'rik"), ('online', 'Onlayn maslahat')])
+    message = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.date} {self.time}"
