@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedBook - Shifokorga Onlayn Yozilish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7fd;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        
+        header {
+            background: linear-gradient(135deg, #1a75bc 0%, #0d47a1 100%);
+            padding: 20px 0;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #4caf50;
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin-right: 20px;
+        }
+        
+        nav ul li {
+            margin-left: 15px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            color: #a5d6a7;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .login-btn:hover {
+            background: white;
+            color: #1a75bc;
+        }
+        
+        .register-btn {
+            background: #4caf50;
+            color: white;
+            border: 2px solid #4caf50;
+        }
+        
+        .register-btn:hover {
+            background: #3d8b40;
+            border-color: #3d8b40;
+        }
+        
+      
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 30px;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.8rem;
+            color: #1a75bc;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a75bc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+
+
+
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #0d47a1;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+      
+        .services {
+            padding: 60px 0;
+            background: white;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a75bc;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .service-card {
+            background: #f8fdff;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #e1f0ff;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card i {
+            font-size: 3rem;
+            color: #1a75bc;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        
+        .doctors {
+            padding: 60px 0;
+        }
+        
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .doctor-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .doctor-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .doctor-info h3 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .doctor-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        
+        .booking {
+            padding: 60px 0;
+            background: white;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .booking-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8fdff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        
+        .services-page {
+
+
+
+            padding: 40px 0;
+        }
+        
+        .service-detail {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-detail h3 {
+            color: #1a75bc;
+            margin-bottom: 15px;
+        }
+        
+        
+        .contact-page {
+            padding: 40px 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info h3 {
+            color: #1a75bc;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: #1a75bc;
+        }
+        
+        .map-container {
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+       
+        footer {
+            background: linear-gradient(135deg, #1a75bc 0%, #0d47a1 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #a5d6a7;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 992px) {
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav {
+                margin-top: 20px;
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-right: 0;
+                margin-bottom: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+
+
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <span>MedBook</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Bosh Sahifa</a></li>
+                        <li><a href="#" class="nav-link" data-page="doctors">Shifokorlar</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Xizmatlar</a></li>
+                        <li><a href="#" class="nav-link" data-page="booking">Yozilish</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Aloqa</a></li>
+                    </ul>
+                    <div class="auth-buttons">
+                        <a href="#" class="auth-btn login-btn">Kirish</a>
+                        <a href="#" class="auth-btn register-btn">Ro'yxatdan o'tish</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Shifokorga onlayn yoziling va navbatda kutmaying</h1>
+                    <p>MedBook orqali istalgan shifokorga qulay vaqtda onlayn yoziling. O'z vaqtingizni tejang va kasalxonalardagi uzun navbatlardan quting.</p>
+                    <a href="#" class="btn nav-link" data-page="booking">Hoziroq yozilish</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Doctor Appointment">
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="container">
+            <div class="services">
+                <h2 class="section-title">Bizning Xizmatlar</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Onlayn Qabulxona</h3>
+                        <p>Istagan paytingizda shifokor bilan uchrashuv belgilang</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Mutaxassis Shifokorlar</h3>
+                        <p>Turli sohalarning eng tajribali shifokorlari</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>24/7 Qo'llab-quvvatlash</h3>
+                        <p>Kunning istalgan vaqtida texnik yordam oling</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        
+        <div class="container">
+            <div class="doctors">
+                <h2 class="section-title">Mashhur Shifokorlar</h2>
+                <div class="doctors-grid">
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Alisher Ismoilov">
+                        </div>
+                        <div class="doctor-info">
+                            <h3>Dr. Alisher Ismoilov</h3>
+                            <p>Nevropatolog</p>
+                            <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Nilufar Yusupova">
+                        </div>
+                        <div class="doctor-info">
+                            <h3>Dr. Nilufar Yusupova</h3>
+                            <p>Pediatr</p>
+                            <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <img src="https://hips.hearstapps.com/hmg-prod/images/portrait-of-a-happy-young-doctor-in-his-clinic-royalty-free-image-1661432441.jpg?crop=0.66698xw:1xh;center,top&resize=640:">
+                        </div>
+                        <div class="doctor-info">
+                            <h3>Dr. Jamol Tursunov</h3>
+                            <p>Kardiolog</p>
+                            <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#" class="btn nav-link" data-page="doctors">Barcha Shifokorlar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    
+    <div id="doctors" class="page">
+        <div class="container">
+            <h2 class="section-title">Bizning Shifokorlarimiz</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Bizning malakali mutaxassislarimiz sizning sog'lig'ingizni yaxshilash uchun doimo xizmatda</p>
+            
+            <div class="doctors-grid">
+               
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Alisher Ismoilov">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Alisher Ismoilov</h3>
+                        <p>Nevropatolog</p>
+                        <p>15 yillik tajriba</p>
+                        <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Nilufar Yusupova">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Nilufar Yusupova</h3>
+                        <p>Pediatr</p>
+                        <p>12 yillik tajriba</p>
+                        <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Jamol Tursunov">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Jamol Tursunov</h3>
+                        <p>Kardiolog</p>
+                        <p>18 yillik tajriba</p>
+                        <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                    </div>
+                </div>
+                
+                
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Malika Rahmonova">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Malika Rahmonova</h3>
+                        <p>Stomatolog</p>
+                        <p>10 yillik tajriba</p>
+                        <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Rustam Karimov">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Rustam Karimov</h3>
+                        <p>Jarroh</p>
+                        <p>20 yillik tajriba</p>
+                        <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Dilnoza Xasanova">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Dilnoza Xasanova</h3>
+                        <p>Ginekolog</p>
+                        <p>14 yillik tajriba</p>
+
+
+
+                        <a href="#" class="btn nav-link" data-page="booking">Yozilish</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="services" class="page">
+        <div class="container services-page">
+            <h2 class="section-title">Bizning Xizmatlar</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Biz bemorlarimizga turli sohalarda yuqori sifatli tibbiy xizmatlarni taqdim etamiz</p>
+            
+            <div class="services-grid">
+                <div class="service-detail">
+                    <h3><i class="fas fa-brain"></i> Nevrologiya</h3>
+                    <p>Nerv tizimi kasalliklarini diagnostika qilish va davolash. Migren, insult, orqa miya shikastlanishi, epilepsiya va boshqa nerv tizimi kasalliklari.</p>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-heart"></i> Kardiologiya</h3>
+                    <p>Yurak-qon tomir tizimi kasalliklarini davolash. Yuqori qon bosimi, yurak etishmovchiligi, aritmiya va boshqa yurak kasalliklari.</p>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-baby"></i> Pediatriya</h3>
+                    <p>Bolalar kasalliklarini davolash. Bolalarning rivojlanishi, emlash, bolalar kasalliklari va ularning oldini olish.</p>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-tooth"></i> Stomatologiya</h3>
+                    <p>Tish va og'iz bo'shlig'i kasalliklarini davolash. Tish davolash, implantologiya, ortodontiya va estetik stomatologiya.</p>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-x-ray"></i> Diagnostika</h3>
+                    <p>Zamonaviy diagnostika usullari. MRТ, KT, ultratovush tekshiruvi, laboratoriya tekshiruvlari va boshqa diagnostika usullari.</p>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-procedures"></i> Jarrohlik</h3>
+                    <p>Turli xil jarrohlik aralashuvlari. Laparoskopik operatsiyalar, ortopedik jarrohlik, plastik jarrohlik va boshqa operatsiyalar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="booking" class="page">
+        <div class="container">
+            <div class="booking">
+                <h2 class="section-title">Shifokorga Yozilish</h2>
+                <div class="booking-form">
+                    <form id="appointment-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Ism Familiya</label>
+                                <input type="text" id="name" placeholder="Ismingizni kiriting" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefon Raqam</label>
+                                <input type="tel" id="phone" placeholder="+998 (XX) XXX-XX-XX" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="doctor">Shifokor</label>
+                                <select id="doctor" required>
+                                    <option value="">Shifokorni tanlang</option>
+                                    <option value="1">Dr. Alisher Ismoilov - Nevropatolog</option>
+                                    <option value="2">Dr. Nilufar Yusupova - Pediatr</option>
+                                    <option value="3">Dr. Jamol Tursunov - Kardiolog</option>
+                                    <option value="4">Dr. Malika Rahmonova - Stomatolog</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">Sana</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="time">Vaqt</label>
+                                <select id="time" required>
+                                    <option value="">Vaqtni tanlang</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">Ko'rishuv Turi</label>
+                                <select id="type" required>
+                                    <option value="">Turini tanlang</option>
+                                    <option value="offline">Shaxsiy ko'rik</option>
+                                    <option value="online">Onlayn maslahat</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Qo'shimcha ma'lumot (ixtiyoriy)</label>
+                            <textarea id="message" rows="3" placeholder="Qo'shimcha ma'lumotlar..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Tasdiqlash</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="contact" class="page">
+        <div class="container contact-page">
+            <h2 class="section-title">Biz bilan Aloqa</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Biz bilan bog'laning va batafsil ma'lumot oling</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Aloqa Ma'lumotlari</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Yunusobod tumani, Navoiy ko'chasi 45</p>
+                    <p><i class="fas fa-phone"></i> +998 71 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@medbook.uz</p>
+                    <p><i class="fas fa-clock"></i> Dushanba - Shanba: 8:00 - 18:00</p>
+                    
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Xarita</h3>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.490712365324!2d69.284215315287!3d41.34091697926885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b9ee7c9231d%3A0x9d5e2b7a1f1e9c0!2sVita%20Stimul%20Med!5e0!3m2!1sen!2s!4v1660000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MedBook</h3>
+                    <p>Shifokorga onlayn yozilishning eng qulay platformasi</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Yunusobod tumani</p>
+                    <p><i class="fas fa-phone"></i> +998 71 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@medbook.uz</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Foydali Havolalar</h3>
+                    <p><a href="#" class="nav-link" data-page="home">Bosh Sahifa</a></p>
+                    <p><a href="#" class="nav-link" data-page="doctors">Shifokorlar</a></p>
+                    <p><a href="#" class="nav-link" data-page="services">Xizmatlar</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MedBook. Barcha huquqlar himoyalangan</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            const yyyy = tomorrow.getFullYear();
+            const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+            const dd = String(tomorrow.getDate()).padStart(2, '0');
+            
+            document.getElementById('date').value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('date').min = `${yyyy}-${mm}-${dd}`;
+            
+            
+            document.getElementById('appointment-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Siz muvaffaqiyatli ro\'yxatdan o\'tdingiz! Tez orada siz bilan bog\'lanamiz.');
+                this.reset();
+                document.getElementById('date').value = `${yyyy}-${mm}-${dd}`;
+            });
+            
+         
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    
+                    this.classList.add('active');
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    
+                    window.scrollTo(0, 0);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
